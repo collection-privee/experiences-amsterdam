@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amsterdam — Accès privé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0B0A09;
+    --gold:#C9A961;
+    --gold-line:rgba(201,169,97,.32);
+    --cream:#E9E3D6;
+    --mute:#8A8270;
+    --placeholder:#B79A5E;
+    --serif:'Lora',Georgia,serif;
+    --sans:'Poppins',-apple-system,system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--black);
+    color:var(--cream);
+    font-family:var(--serif);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  .frame{position:fixed;inset:18px;border:1px solid var(--gold-line);pointer-events:none;z-index:50}
+  @media(max-width:640px){ .frame{inset:10px} }
+
+  /* language toggle */
+  .langbar{position:fixed;top:32px;right:36px;z-index:60;display:flex;align-items:center;gap:9px}
+  @media(max-width:640px){ .langbar{top:19px;right:21px} }
+  .lang-btn{background:none;border:none;cursor:pointer;font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.2em;color:var(--mute);padding:3px;transition:color .25s ease}
+  .lang-btn:hover{color:var(--cream)}
+  .lang-btn.active{color:var(--gold)}
+  .lang-btn:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+  .langsep{color:var(--gold-line);font-size:11px}
+
+  .wrap{max-width:780px;margin:0 auto;padding:0 32px}
+
+  .eyebrow{font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);display:inline-block}
+  .label{font-family:var(--sans);font-weight:300;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 0}
+  .hero .eyebrow{margin-bottom:42px}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,8vw,82px);line-height:1.02;letter-spacing:-.01em}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hero .sub{margin-top:34px;font-size:clamp(17px,2.4vw,21px);font-style:italic;color:var(--cream);max-width:32ch}
+
+  .rule{width:1px;height:64px;background:linear-gradient(var(--gold),transparent);margin:54px auto 0}
+
+  .cta{display:inline-block;font-family:var(--sans);font-weight:400;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--black);background:var(--gold);padding:18px 40px;text-decoration:none;transition:opacity .3s ease, transform .3s ease}
+  .cta:hover{opacity:.88;transform:translateY(-1px)}
+  .cta.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-line)}
+  .cta.ghost:hover{border-color:var(--gold)}
+
+  section.block{padding:96px 0;border-top:1px solid var(--gold-line)}
+  section.block .eyebrow{margin-bottom:36px}
+  .lede{font-size:clamp(20px,3vw,26px);line-height:1.5;font-weight:400}
+  .lede em{font-style:italic;color:var(--gold)}
+  .body-p{margin-top:24px;font-size:17px;color:var(--cream);opacity:.86}
+
+  .day{padding:30px 0;border-bottom:1px solid var(--gold-line)}
+  .day:last-of-type{border-bottom:none}
+  .day .daytag{font-family:var(--sans);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;display:block}
+  .day h3{font-family:var(--serif);font-weight:500;font-size:24px;margin-bottom:10px}
+  .fill{color:var(--placeholder);font-style:italic;border-bottom:1px dashed var(--gold-line);padding-bottom:1px}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:8px}
+  @media(max-width:640px){.pillars{grid-template-columns:1fr;gap:36px}}
+  .pillar h4{font-family:var(--sans);font-weight:400;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .pillar p{font-size:16px;opacity:.84}
+
+  .close{text-align:center;padding:110px 0;border-top:1px solid var(--gold-line)}
+  .close .eyebrow{margin-bottom:28px}
+  .close .scar{font-family:var(--serif);font-size:clamp(26px,4vw,34px);line-height:1.4;margin-bottom:46px}
+  .close .scar .fill{font-size:inherit}
+
+  footer{text-align:center;padding:60px 0 80px;border-top:1px solid var(--gold-line)}
+  .mark{font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--mute)}
+  .mark b{color:var(--gold);font-weight:400}
+
+  .fade{opacity:0;transform:translateY(14px);animation:rise 1.1s ease forwards}
+  .fade.d1{animation-delay:.15s}.fade.d2{animation-delay:.35s}.fade.d3{animation-delay:.55s}.fade.d4{animation-delay:.75s}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+  <div class="frame"></div>
+
+  <nav class="langbar" aria-label="Language">
+    <button class="lang-btn active" data-lang="fr">FR</button>
+    <span class="langsep">·</span>
+    <button class="lang-btn" data-lang="en">EN</button>
+    <span class="langsep">·</span>
+    <button class="lang-btn" data-lang="nl">NL</button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow fade" data-i18n="hero_eyebrow">Une invitation privée</span>
+      <h1 class="fade d1" data-i18n="hero_h1">Amsterdam,<br><em>à huis clos</em></h1>
+      <p class="sub fade d2" data-i18n="hero_sub">Quelques jours. Quelques membres. Une ville qui s'ouvre porte après porte.</p>
+      <div class="rule fade d3"></div>
+      <div class="fade d4" style="margin-top:48px">
+        <a href="https://wa.me/3228081285" class="cta js-wa" data-i18n="cta">Demander l'accès</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PARTI PRIS -->
+  <section class="block">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="premise_eyebrow">Le parti pris</span>
+      <p class="lede" data-i18n="premise_lede">Amsterdam ne se visite pas. Elle se laisse <em>approcher</em>.</p>
+      <p class="body-p" data-i18n="premise_body">Derrière les façades du Grachtengordel, les maisons de maître, les ateliers et les tables que l'on ne réserve pas en ligne n'ouvrent qu'à ceux que l'on présente. Ce séjour ne commence pas devant les monuments. Il commence derrière les portes.</p>
+    </div>
+  </section>
+
+  <!-- MOMENTS -->
+  <section class="block">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="moments_eyebrow">Quelques moments</span>
+      <div class="day">
+        <span class="daytag">Moment 01</span>
+        <h3 data-i18n="m1_title">Un musée, après la fermeture</h3>
+        <p class="body-p" data-i18n="m1_body">La maison de Rembrandt vous est ouverte une fois les portes closes. Les salles vidées, un guide pour vous seul, l'atmosphère du XVIIᵉ siècle rendue à son silence.</p>
+      </div>
+      <div class="day">
+        <span class="daytag">Moment 02</span>
+        <h3 data-i18n="m2_title">Le dîner qui navigue</h3>
+        <p class="body-p" data-i18n="m2_body">Un bateau privé glisse sur les canaux à la nuit tombée. L'entrée embarque d'une première maison au bord de l'eau, le plat d'une deuxième, le dessert d'une troisième — chaque escale une table, servie à bord.</p>
+      </div>
+      <div class="day">
+        <span class="daytag">Moment 03</span>
+        <h3 data-i18n="m3_title">Derrière une façade du Siècle d'or</h3>
+        <p class="body-p" data-i18n="m3_body">Une demeure de maître du Grachtengordel, habitée par la même famille de régents pendant des générations, ouverte en privé par un membre de son comité. Intérieurs d'origine, jardin clos, récits que l'on ne lit nulle part.</p>
+      </div>
+      <div class="day">
+        <span class="daytag">Moment 04</span>
+        <h3 data-i18n="m4_title">Les champs en fleur, à huis clos</h3>
+        <p class="body-p" data-i18n="m4_body">Une ferme à tulipes tenue depuis trois générations, ses cinq cents variétés, et Keukenhof avant la foule. Au printemps seulement, quand les champs s'embrasent : un million de fleurs, et le temps de s'y perdre.</p>
+      </div>
+      <div class="day">
+        <span class="daytag">Moment 05</span>
+        <h3 data-i18n="m5_title">Le bleu de Delft, et la perle</h3>
+        <p class="body-p" data-i18n="m5_body">Un atelier privé à la manufacture royale, le pinceau en main, là où naît la porcelaine. Puis La Haye, et le face-à-face avec la Jeune fille à la perle de Vermeer.</p>
+      </div>
+      <p class="body-p" data-i18n="service_note" style="margin-top:40px;opacity:.62;font-size:15px">De la passerelle de l'avion à la suite, et retour : accueil VIP, voie rapide et voiture privée avec chauffeur tout au long du séjour.</p>
+    </div>
+  </section>
+
+  <!-- CE QUE NOUS OUVRONS -->
+  <section class="block">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="open_eyebrow">Ce que nous ouvrons</span>
+      <div class="pillars">
+        <div class="pillar">
+          <h4 data-i18n="p1_h">L'accès</h4>
+          <p data-i18n="p1_p">Des portes qui ne figurent sur aucune plateforme. Présentées, jamais réservées.</p>
+        </div>
+        <div class="pillar">
+          <h4 data-i18n="p2_h">Le sur-mesure</h4>
+          <p data-i18n="p2_p">Chaque heure pensée pour vous seul. Rien de standardisé, rien de partagé.</p>
+        </div>
+        <div class="pillar">
+          <h4 data-i18n="p3_h">La confiance</h4>
+          <p data-i18n="p3_p">Une relation, pas une transaction. Ce que nous ouvrons reste entre nous.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCARCITY + CTA -->
+  <section class="close" id="acces">
+    <div class="wrap">
+      <span class="eyebrow" data-i18n="scarcity_eyebrow">Places limitées</span>
+      <p class="scar" data-i18n="scarcity_scar">Sur invitation. Quelques membres à la fois.</p>
+      <a href="https://wa.me/3228081285" class="cta ghost js-wa" data-i18n="cta">Demander l'accès</a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mark"><b>INSIDE Q</b></span>
+  </footer>
+
+<script>
+(function(){
+  var dict = {
+    fr: {
+      hero_eyebrow: `Une invitation privée`,
+      hero_h1: `Amsterdam,<br><em>à huis clos</em>`,
+      hero_sub: `Quelques jours. Quelques membres. Une ville qui s'ouvre porte après porte.`,
+      cta: `Demander l'accès`,
+      waText: `Bonjour, je souhaite en savoir plus sur le séjour privé aux Pays-Bas.`,
+      premise_eyebrow: `Le parti pris`,
+      premise_lede: `Amsterdam ne se visite pas. Elle se laisse <em>approcher</em>.`,
+      premise_body: `Derrière les façades du Grachtengordel, les maisons de maître, les ateliers et les tables que l'on ne réserve pas en ligne n'ouvrent qu'à ceux que l'on présente. Ce séjour ne commence pas devant les monuments. Il commence derrière les portes.`,
+      moments_eyebrow: `Quelques moments`,
+      m1_title: `Un musée, après la fermeture`,
+      m1_body: `La maison de Rembrandt vous est ouverte une fois les portes closes. Les salles vidées, un guide pour vous seul, l'atmosphère du XVIIᵉ siècle rendue à son silence.`,
+      m2_title: `Le dîner qui navigue`,
+      m2_body: `Un bateau privé glisse sur les canaux à la nuit tombée. L'entrée embarque d'une première maison au bord de l'eau, le plat d'une deuxième, le dessert d'une troisième — chaque escale une table, servie à bord.`,
+      m3_title: `Derrière une façade du Siècle d'or`,
+      m3_body: `Une demeure de maître du Grachtengordel, habitée par la même famille de régents pendant des générations, ouverte en privé par un membre de son comité. Intérieurs d'origine, jardin clos, récits que l'on ne lit nulle part.`,
+      m4_title: `Les champs en fleur, à huis clos`,
+      m4_body: `Une ferme à tulipes tenue depuis trois générations, ses cinq cents variétés, et Keukenhof avant la foule. Au printemps seulement, quand les champs s'embrasent : un million de fleurs, et le temps de s'y perdre.`,
+      m5_title: `Le bleu de Delft, et la perle`,
+      m5_body: `Un atelier privé à la manufacture royale, le pinceau en main, là où naît la porcelaine. Puis La Haye, et le face-à-face avec la Jeune fille à la perle de Vermeer.`,
+      service_note: `De la passerelle de l'avion à la suite, et retour : accueil VIP, voie rapide et voiture privée avec chauffeur tout au long du séjour.`,
+      open_eyebrow: `Ce que nous ouvrons`,
+      p1_h: `L'accès`,
+      p1_p: `Des portes qui ne figurent sur aucune plateforme. Présentées, jamais réservées.`,
+      p2_h: `Le sur-mesure`,
+      p2_p: `Chaque heure pensée pour vous seul. Rien de standardisé, rien de partagé.`,
+      p3_h: `La confiance`,
+      p3_p: `Une relation, pas une transaction. Ce que nous ouvrons reste entre nous.`,
+      scarcity_eyebrow: `Places limitées`,
+      scarcity_scar: `Sur invitation. Quelques membres à la fois.`
+    },
+    en: {
+      hero_eyebrow: `A private invitation`,
+      hero_h1: `Amsterdam,<br><em>behind closed doors</em>`,
+      hero_sub: `A few days. A few members. A city that opens one door at a time.`,
+      cta: `Request access`,
+      waText: `Hello, I would like to learn more about the private journey in the Netherlands.`,
+      premise_eyebrow: `The premise`,
+      premise_lede: `Amsterdam isn't toured. It lets itself be <em>approached</em>.`,
+      premise_body: `Behind the façades of the Grachtengordel, the patrician houses, the studios and the tables you cannot book online open only to those who are introduced. This journey doesn't begin in front of the landmarks. It begins behind the doors.`,
+      moments_eyebrow: `A few moments`,
+      m1_title: `A museum, after hours`,
+      m1_body: `Rembrandt's house opens to you once the doors have closed. Empty rooms, a guide for you alone, the seventeenth century restored to its silence.`,
+      m2_title: `The dinner that sails`,
+      m2_body: `A private boat slips along the canals at nightfall. The starter comes aboard from one waterside house, the main from a second, dessert from a third — each stop a different table, served on the water.`,
+      m3_title: `Behind a Golden Age façade`,
+      m3_body: `A patrician residence on the canal ring, home to the same regent family for generations, opened privately by a member of its committee. Original interiors, a walled garden, stories you will read nowhere else.`,
+      m4_title: `The fields in bloom, in private`,
+      m4_body: `A tulip farm run by the same family for three generations, its five hundred varieties, and Keukenhof before the crowds. In spring only, when the fields come alight: a million flowers, and the time to lose yourself in them.`,
+      m5_title: `Delft blue, and the pearl`,
+      m5_body: `A private workshop at the royal manufactory, brush in hand, where the porcelain is born. Then The Hague, and a face-to-face with Vermeer's Girl with a Pearl Earring.`,
+      service_note: `From the aircraft door to the suite, and back: VIP welcome, fast-track, and a private chauffeured car throughout.`,
+      open_eyebrow: `What we open`,
+      p1_h: `Access`,
+      p1_p: `Doors on no platform. Introduced, never booked.`,
+      p2_h: `Bespoke`,
+      p2_p: `Every hour designed for you alone. Nothing standard, nothing shared.`,
+      p3_h: `Trust`,
+      p3_p: `A relationship, not a transaction. What we open stays between us.`,
+      scarcity_eyebrow: `Limited places`,
+      scarcity_scar: `By invitation. A few members at a time.`
+    },
+    nl: {
+      hero_eyebrow: `Een privé-uitnodiging`,
+      hero_h1: `Amsterdam,<br><em>achter gesloten deuren</em>`,
+      hero_sub: `Enkele dagen. Enkele leden. Een stad die deur na deur opengaat.`,
+      cta: `Toegang aanvragen`,
+      waText: `Goedendag, ik wil graag meer weten over de privéreis door Nederland.`,
+      premise_eyebrow: `Het uitgangspunt`,
+      premise_lede: `Amsterdam bezoek je niet. Je wordt er <em>binnengelaten</em>.`,
+      premise_body: `Achter de gevels van de Grachtengordel openen de grachtenpanden, de ateliers en de tafels die je niet online reserveert zich alleen voor wie wordt voorgesteld. Deze reis begint niet vóór de monumenten. Ze begint achter de deuren.`,
+      moments_eyebrow: `Enkele momenten`,
+      m1_title: `Een museum, na sluitingstijd`,
+      m1_body: `Het huis van Rembrandt opent voor u zodra de deuren gesloten zijn. Lege zalen, een gids voor u alleen, de zeventiende eeuw teruggegeven aan haar stilte.`,
+      m2_title: `Het diner dat vaart`,
+      m2_body: `Een privéboot glijdt bij het vallen van de avond over de grachten. Het voorgerecht komt aan boord vanuit één grachtenpand, het hoofdgerecht vanuit een tweede, het dessert vanuit een derde — elke stop een andere tafel, geserveerd op het water.`,
+      m3_title: `Achter een gevel uit de Gouden Eeuw`,
+      m3_body: `Een herenhuis aan de grachtengordel, generaties lang bewoond door dezelfde regentenfamilie, privé geopend door een lid van zijn commissie. Originele interieurs, een ommuurde tuin, verhalen die u nergens leest.`,
+      m4_title: `De velden in bloei, in besloten kring`,
+      m4_body: `Een tulpenboerderij die al drie generaties in dezelfde familie is, haar vijfhonderd variëteiten, en Keukenhof vóór de drukte. Alleen in het voorjaar, wanneer de velden openbarsten: een miljoen bloemen, en de tijd om erin te verdwalen.`,
+      m5_title: `Delfts blauw, en de parel`,
+      m5_body: `Een privéworkshop bij de koninklijke manufactuur, penseel in de hand, waar het porselein ontstaat. Daarna Den Haag, en oog in oog met Vermeers Meisje met de parel.`,
+      service_note: `Van vliegtuigdeur tot suite, en terug: VIP-onthaal, fast-track en een privéauto met chauffeur gedurende het hele verblijf.`,
+      open_eyebrow: `Wat wij openen`,
+      p1_h: `Toegang`,
+      p1_p: `Deuren op geen enkel platform. Voorgesteld, nooit geboekt.`,
+      p2_h: `Op maat`,
+      p2_p: `Elk uur ontworpen voor u alleen. Niets standaard, niets gedeeld.`,
+      p3_h: `Vertrouwen`,
+      p3_p: `Een relatie, geen transactie. Wat wij openen blijft onder ons.`,
+      scarcity_eyebrow: `Beperkt aantal plaatsen`,
+      scarcity_scar: `Op uitnodiging. Enkele leden per keer.`
+    }
+  };
+
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if(dict[l] && dict[l][k] !== undefined){ el.innerHTML = dict[l][k]; }
+    });
+    document.querySelectorAll('.lang-btn').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang') === l);
+    });
+    var waMsg = (dict[l] && dict[l].waText) ? dict[l].waText : '';
+    document.querySelectorAll('.js-wa').forEach(function(a){
+      a.href = 'https://wa.me/3228081285?text=' + encodeURIComponent(waMsg);
+    });
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+  });
+
+  setLang('fr');
+})();
+</script>
+</body>
+</html>
